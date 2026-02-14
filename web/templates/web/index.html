@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kids vs Parents</title>
+  <style>
+    :root {
+      --bg: #eef4ec;
+      --surface: #ffffff;
+      --text: #12311d;
+      --muted: #4f6857;
+      --line: #d6e2d6;
+      --accent: #2f7d46;
+      --accent-2: #245f35;
+      --button-text: #ffffff;
+      --topic-bg: #e4f5e5;
+      --topic-text: #1f5a2f;
+      --answer-bg: #f4fbf1;
+      --answer-text: #1d3f28;
+    }
+
+    body.theme-landing {
+      --bg: #060906;
+      --surface: transparent;
+      --text: #ffffff;
+      --muted: #b6eec4;
+      --line: rgba(66, 196, 106, 0.45);
+      --accent: #42c46a;
+      --accent-2: #2e9d53;
+      --button-text: #041208;
+      --topic-bg: #102117;
+      --topic-text: #8ee7ad;
+      --answer-bg: #11251a;
+      --answer-text: #ffffff;
+      --bar-track: rgba(66, 196, 106, 0.25);
+      --bar-fill: #42c46a;
+    }
+
+    body.theme-kid {
+      --bg: #1f9f4a;
+      --surface: transparent;
+      --text: #ffffff;
+      --muted: #e8ffe8;
+      --line: rgba(0, 0, 0, 0.4);
+      --accent: #0a0a0a;
+      --accent-2: #1b1b1b;
+      --button-text: #ffffff;
+      --topic-bg: #0a0a0a;
+      --topic-text: #ffffff;
+      --answer-bg: #ffffff;
+      --answer-text: #0f0f0f;
+      --bar-track: rgba(0, 0, 0, 0.35);
+      --bar-fill: #0a0a0a;
+    }
+
+    body.theme-parent {
+      --bg: #070707;
+      --surface: transparent;
+      --text: #ffffff;
+      --muted: #d4f0da;
+      --line: rgba(66, 196, 106, 0.55);
+      --accent: #42c46a;
+      --accent-2: #2e9d53;
+      --button-text: #ffffff;
+      --topic-bg: #11251a;
+      --topic-text: #8eebb1;
+      --answer-bg: #11251a;
+      --answer-text: #ffffff;
+      --bar-track: rgba(66, 196, 106, 0.25);
+      --bar-fill: #42c46a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background-color 180ms ease;
+    }
+
+    .screen {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.mode-landing .screen {
+      max-width: none;
+      padding: 0;
+      display: block;
+    }
+
+    .launch {
+      width: 100%;
+      min-height: 100dvh;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      border: 0;
+      background: linear-gradient(to bottom, #2fb24e 0 50%, #000000 50% 100%);
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .launch::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .launch-actions {
+      position: absolute;
+      left: 50%;
+      bottom: calc(0.9rem + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(420px, 92vw);
+      z-index: 3;
+    }
+
+    .logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      z-index: 3;
+    }
+
+    .logo-word {
+      border-radius: 999px;
+      padding: 0.72rem 1.4rem;
+      font-size: clamp(1.4rem, 7vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .logo-kids {
+      background: #2fb24e;
+      color: #0b0b0b;
+    }
+
+    .logo-vs {
+      background: #0d0d0d;
+      color: #ffffff;
+      border-radius: 999px;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 2px solid #ffffff;
+    }
+
+    .logo-parents {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .start-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      margin-top: 0.2rem;
+    }
+
+    .custom-quiz {
+      margin-bottom: 0.65rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .custom-quiz label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #b6eec4;
+    }
+
+    .custom-quiz input {
+      width: 100%;
+      border: 1px solid rgba(66, 196, 106, 0.45);
+      border-radius: 12px;
+      padding: 0.7rem 0.8rem;
+      background: rgba(5, 16, 10, 0.85);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .custom-quiz input::placeholder {
+      color: #8fb89b;
+    }
+
+    .source-mode {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.15rem;
+      color: #d6f4df;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .source-mode input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: #42c46a;
+      cursor: pointer;
+    }
+
+    .launch-ops {
+      margin-top: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .subtle-btn {
+      width: auto;
+      border: 1px solid rgba(214, 244, 223, 0.34);
+      border-radius: 999px;
+      padding: 0.35rem 0.65rem;
+      background: rgba(10, 22, 14, 0.45);
+      color: #d6f4df;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      transition: opacity 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .subtle-btn:hover,
+    .subtle-btn:focus-visible {
+      opacity: 1;
+      border-color: rgba(214, 244, 223, 0.56);
+      background: rgba(10, 22, 14, 0.62);
+      outline: none;
+    }
+
+    .launch-status {
+      margin-top: 0.35rem;
+      min-height: 1.1rem;
+      color: #c9f0d4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 1rem 1rem;
+      background: var(--accent);
+      color: var(--button-text);
+      cursor: pointer;
+      width: 100%;
+      font-weight: 800;
+      font-size: 1.04rem;
+    }
+
+    button.alt {
+      background: var(--accent-2);
+      color: #ffffff;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .game {
+      display: none;
+    }
+
+    body.mode-game .screen {
+      max-width: none;
+      padding: 0;
+      display: block;
+    }
+
+    body.mode-game .launch {
+      display: none;
+    }
+
+    body.mode-game .game {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+      padding: 1rem;
+      gap: 0.7rem;
+    }
+
+    .game-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: calc(0.8rem + 20px);
+    }
+
+    .game-top .spacer {
+      flex: 1;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .top-controls button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      line-height: 1;
+    }
+
+    .btn-icon {
+      width: 1rem;
+      height: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 1rem;
+    }
+
+    .btn-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+      display: block;
+    }
+
+    .timer-bar {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      z-index: 100;
+      display: none;
+      pointer-events: none;
+    }
+
+    body.mode-game .timer-bar {
+      display: block;
+    }
+
+    #game-bar {
+      top: 0;
+    }
+
+    #question-bar {
+      bottom: 0;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 100%;
+      background: var(--bar-track);
+    }
+
+    .timer-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--bar-fill);
+      transform-origin: left center;
+      transition: width 100ms linear;
+    }
+
+    #end {
+      width: auto;
+      min-width: 7rem;
+      padding: 0.62rem 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    #speech-toggle {
+      width: 2.7rem;
+      min-width: 2.7rem;
+      padding: 0.62rem;
+      font-size: 0.86rem;
+    }
+
+    #settings {
+      width: 2.7rem;
+      min-width: 2.7rem;
+      padding: 0.62rem;
+      font-size: 0.86rem;
+    }
+
+    #player {
+      margin: 0;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    #topic {
+      display: inline-block;
+      width: fit-content;
+      background: var(--topic-bg);
+      color: var(--topic-text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.28rem 0.78rem;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    #question {
+      margin: 0.45rem 0 0;
+      color: var(--text);
+      font-size: clamp(2rem, 8.4vw, 5.4rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-wrap: balance;
+      max-width: 22ch;
+    }
+
+    .answer {
+      background: var(--answer-bg);
+      color: var(--answer-text);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 0.95rem;
+      margin-top: 0.5rem;
+      display: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .source-box {
+      margin-top: 0.42rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .source-box a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .actions {
+      margin-top: auto;
+      padding-bottom: calc(0.4rem + env(safe-area-inset-bottom));
+    }
+
+    #reveal {
+      max-width: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 220;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+    }
+
+    .modal-panel {
+      position: relative;
+      width: min(560px, 92vw);
+      max-height: 82dvh;
+      overflow: auto;
+      background: #0d1510;
+      color: #ffffff;
+      border: 1px solid rgba(66, 196, 106, 0.45);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-title {
+      margin: 0 0 0.2rem;
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .modal-subtitle {
+      margin: 0 0 0.8rem;
+      color: #b4d4bd;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .topic-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .topic-pill {
+      border: 1px solid rgba(66, 196, 106, 0.4);
+      border-radius: 999px;
+      background: #0a2013;
+      color: #d8f5df;
+      text-align: left;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .topic-pill.off {
+      background: #0a0f0c;
+      color: #8fa193;
+      border-color: rgba(143, 161, 147, 0.4);
+    }
+
+    .modal-actions {
+      margin-top: 0.95rem;
+      display: flex;
+      gap: 0.6rem;
+      justify-content: flex-end;
+    }
+
+    .topic-error {
+      margin-top: 0.65rem;
+      min-height: 1.1rem;
+      color: #ffd5d5;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .wait-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 8, 6, 0.72);
+      z-index: 280;
+      padding: 1rem;
+    }
+
+    .wait-overlay.open {
+      display: flex;
+    }
+
+    .wait-card {
+      width: min(420px, 94vw);
+      background: #0b1410;
+      color: #ffffff;
+      border: 1px solid rgba(66, 196, 106, 0.45);
+      border-radius: 16px;
+      padding: 1rem 1rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .wait-spinner {
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 999px;
+      border: 2px solid rgba(66, 196, 106, 0.35);
+      border-top-color: #42c46a;
+      animation: wait-spin 800ms linear infinite;
+      flex: 0 0 1.15rem;
+    }
+
+    .wait-text {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #d9f5e2;
+    }
+
+    @keyframes wait-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (min-width: 760px) {
+      .screen {
+        padding: 1.2rem;
+      }
+
+      .start-buttons {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      body.mode-game .game {
+        padding: 1.3rem;
+      }
+
+      #question {
+        max-width: 26ch;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topic-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="mode-landing theme-landing">
+  <div id="game-bar" class="timer-bar" aria-hidden="true">
+    <div class="timer-track">
+      <div id="game-bar-fill" class="timer-fill"></div>
+    </div>
+  </div>
+  <div id="question-bar" class="timer-bar" aria-hidden="true">
+    <div class="timer-track">
+      <div id="question-bar-fill" class="timer-fill"></div>
+    </div>
+  </div>
+
+  <main class="screen">
+    <section id="launch" class="launch" aria-label="Landing">
+      <div class="logo" aria-label="Kids vs Parents Logo">
+        <span class="logo-word logo-kids">KIDS</span>
+        <span class="logo-vs">VS</span>
+        <span class="logo-word logo-parents">PARENTS</span>
+      </div>
+      <div class="launch-actions">
+        <div class="custom-quiz">
+          <label for="custom-category">Custom Category (Optional)</label>
+          <input id="custom-category" type="text" maxlength="160" placeholder="e.g. 80s john hughes films">
+          <label class="source-mode" for="source-backed-mode">
+            <input id="source-backed-mode" type="checkbox">
+            <span>Source-backed mode (verifier + citations)</span>
+          </label>
+        </div>
+        <div class="start-buttons">
+          <button id="start-6-9">Start Game (Age 6-9)</button>
+          <button id="start-10-13" class="alt">Start Game (Age 10-13)</button>
+        </div>
+        <div id="launch-status" class="launch-status"></div>
+        <div id="launch-error" class="topic-error"></div>
+      </div>
+    </section>
+
+    <section id="game" class="game" aria-label="Game">
+      <div class="game-top">
+        <div class="spacer"></div>
+        <div class="top-controls">
+          <button id="speech-toggle" class="alt" type="button" aria-label="Sound On">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.06A4.49 4.49 0 0 0 16.5 12zm-2.5-9.5v2.06A8.49 8.49 0 0 1 20.5 12c0 3.54-2.16 6.56-5.5 7.82v2.06c4.45-1.39 7.5-5.53 7.5-9.88 0-4.35-3.05-8.49-7.5-9.88z"></path>
+              </svg>
+            </span>
+          </button>
+          <button id="settings" class="alt" type="button" aria-label="Settings">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M19.14 12.94a7.96 7.96 0 0 0 .06-.94 7.96 7.96 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.47 7.47 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.23-1.13.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58A7.96 7.96 0 0 0 4.8 12c0 .32.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.4 1.05.71 1.63.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.13-.54 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"></path>
+              </svg>
+            </span>
+          </button>
+          <button id="end" type="button">End Quiz</button>
+        </div>
+      </div>
+
+      <p id="player"></p>
+      <div id="topic"></div>
+      <p id="question"></p>
+      <div id="answer-box" class="answer"></div>
+      <div id="source-box" class="answer source-box"></div>
+      <div class="actions">
+        <button id="reveal">Reveal Answer</button>
+      </div>
+    </section>
+
+    <section id="settings-modal" class="modal" aria-hidden="true" aria-label="Topic Settings">
+      <div id="settings-close-backdrop" class="modal-backdrop"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <h2 id="settings-title" class="modal-title">Topic Settings</h2>
+        <p class="modal-subtitle">Choose which topics are active. At least one topic is required.</p>
+        <div id="topic-options" class="topic-options"></div>
+        <div id="topic-error" class="topic-error"></div>
+        <div class="modal-actions">
+          <button id="settings-cancel" class="alt" type="button">Cancel</button>
+          <button id="settings-save" type="button">Save Topics</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="wait-overlay" class="wait-overlay" aria-hidden="true" aria-live="polite">
+      <div class="wait-card">
+        <div class="wait-spinner" aria-hidden="true"></div>
+        <p id="wait-text" class="wait-text">Generating questions...</p>
+      </div>
+    </section>
+  </main>
+
+<script>
+let gameId = null;
+let mainTimerInterval = null;
+let mainRemainingSeconds = 0;
+let questionTimerInterval = null;
+let questionRemainingSeconds = 0;
+let nextTimerInterval = null;
+let nextRemainingSeconds = 0;
+let revealInFlight = false;
+let nextInFlight = false;
+let gameDurationSeconds = 600;
+const QUESTION_DURATION_SECONDS = 20;
+const NEXT_QUESTION_DELAY_SECONDS = 5;
+const NEXT_RETRY_INITIAL_SECONDS = 2;
+const NEXT_RETRY_MAX_SECONDS = 20;
+const SPEECH_BASE_VOLUME = 0.78;
+const SPEECH_BASE_RATE = 0.86;
+const SPEECH_BASE_PITCH = 0.88;
+const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
+let speechEnabled = true;
+let speechVoices = [];
+let lastSpokenQuestionId = null;
+let lastSpokenAnswerId = null;
+let speechSequenceId = 0;
+let availableTopics = [];
+let enabledTopics = [];
+let draftEnabledTopics = [];
+let topicsUpdateInFlight = false;
+let customCategoryActive = '';
+let sourceBackedModeActive = false;
+let waitOverlayTimer = null;
+let nextRetryDelaySeconds = NEXT_RETRY_INITIAL_SECONDS;
+let prefetchInFlight = false;
+let prefetchedForQuestionId = null;
+
+const launchEl = document.getElementById('launch');
+const gameEl = document.getElementById('game');
+const revealBtn = document.getElementById('reveal');
+const answerBoxEl = document.getElementById('answer-box');
+const gameBarFillEl = document.getElementById('game-bar-fill');
+const questionBarFillEl = document.getElementById('question-bar-fill');
+const speechToggleEl = document.getElementById('speech-toggle');
+const settingsBtnEl = document.getElementById('settings');
+const settingsModalEl = document.getElementById('settings-modal');
+const settingsCloseBackdropEl = document.getElementById('settings-close-backdrop');
+const settingsCancelEl = document.getElementById('settings-cancel');
+const settingsSaveEl = document.getElementById('settings-save');
+const topicOptionsEl = document.getElementById('topic-options');
+const topicErrorEl = document.getElementById('topic-error');
+const customCategoryInputEl = document.getElementById('custom-category');
+const sourceBackedModeInputEl = document.getElementById('source-backed-mode');
+const launchErrorEl = document.getElementById('launch-error');
+const launchStatusEl = document.getElementById('launch-status');
+const waitOverlayEl = document.getElementById('wait-overlay');
+const waitTextEl = document.getElementById('wait-text');
+const sourceBoxEl = document.getElementById('source-box');
+
+const TOPIC_LABEL_OVERRIDES = {
+  'weird-and-wonderful': 'Weird and Wonderful',
+};
+
+function enterLandingMode() {
+  document.body.classList.remove('mode-game', 'theme-kid', 'theme-parent');
+  document.body.classList.add('mode-landing', 'theme-landing');
+  launchEl.style.display = 'block';
+  gameEl.style.display = 'none';
+}
+
+function enterGameMode() {
+  document.body.classList.remove('mode-landing', 'theme-landing');
+  document.body.classList.add('mode-game');
+  launchEl.style.display = 'none';
+  gameEl.style.display = 'flex';
+}
+
+function applyPlayerTheme(activePlayer) {
+  document.body.classList.remove('theme-kid', 'theme-parent');
+  if (activePlayer === 'kid') {
+    document.body.classList.add('theme-kid');
+  } else {
+    document.body.classList.add('theme-parent');
+  }
+}
+
+function formatTopicLabel(topic) {
+  const normalized = String(topic || '').trim().toLowerCase();
+  if (!normalized) return '';
+  if (TOPIC_LABEL_OVERRIDES[normalized]) return TOPIC_LABEL_OVERRIDES[normalized];
+  return normalized
+    .split('-')
+    .map(part => part ? (part[0].toUpperCase() + part.slice(1)) : '')
+    .join(' ');
+}
+
+function syncTopicsFromState(data) {
+  if (!data || typeof data !== 'object') return;
+  if (Object.prototype.hasOwnProperty.call(data, 'custom_topic')) {
+    customCategoryActive = String(data.custom_topic || '').trim();
+  }
+  if (Object.prototype.hasOwnProperty.call(data, 'source_backed_mode')) {
+    sourceBackedModeActive = Boolean(data.source_backed_mode);
+    sourceBackedModeInputEl.checked = sourceBackedModeActive;
+  }
+  if (Array.isArray(data.available_topics) && data.available_topics.length) {
+    availableTopics = data.available_topics.slice();
+  }
+  if (Array.isArray(data.enabled_topics) && data.enabled_topics.length) {
+    enabledTopics = data.enabled_topics.slice();
+  }
+  if (!availableTopics.length) {
+    availableTopics = enabledTopics.slice();
+  }
+  if (!enabledTopics.length) {
+    enabledTopics = availableTopics.slice();
+  }
+  if (customCategoryActive) {
+    settingsBtnEl.disabled = true;
+    settingsBtnEl.title = 'Custom quiz locks topic settings';
+  } else {
+    settingsBtnEl.disabled = false;
+    settingsBtnEl.title = 'Settings';
+  }
+}
+
+function renderSource(sourceTitle, sourceUrl, sourceExcerpt = '') {
+  sourceBoxEl.innerHTML = '';
+  const safeUrl = String(sourceUrl || '').trim();
+  const safeTitle = String(sourceTitle || '').trim();
+  if (!safeUrl || !safeTitle) {
+    sourceBoxEl.style.display = 'none';
+    return;
+  }
+  const label = document.createElement('span');
+  label.textContent = 'Source: ';
+  const link = document.createElement('a');
+  link.href = safeUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = safeTitle;
+  sourceBoxEl.appendChild(label);
+  sourceBoxEl.appendChild(link);
+  const excerpt = String(sourceExcerpt || '').trim();
+  if (excerpt) {
+    const extra = document.createElement('div');
+    extra.textContent = excerpt;
+    sourceBoxEl.appendChild(extra);
+  }
+  sourceBoxEl.style.display = 'block';
+}
+
+function closeSettingsModal() {
+  settingsModalEl.classList.remove('open');
+  settingsModalEl.setAttribute('aria-hidden', 'true');
+  topicErrorEl.textContent = '';
+}
+
+function renderTopicOptions() {
+  topicOptionsEl.innerHTML = '';
+  const activeSet = new Set(draftEnabledTopics);
+
+  availableTopics.forEach(topic => {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = `topic-pill${activeSet.has(topic) ? '' : ' off'}`;
+    pill.textContent = formatTopicLabel(topic);
+    pill.dataset.topic = topic;
+    pill.onclick = () => {
+      const topicSet = new Set(draftEnabledTopics);
+      if (topicSet.has(topic)) {
+        topicSet.delete(topic);
+      } else {
+        topicSet.add(topic);
+      }
+      draftEnabledTopics = availableTopics.filter(t => topicSet.has(t));
+      renderTopicOptions();
+      topicErrorEl.textContent = draftEnabledTopics.length ? '' : 'Select at least one topic.';
+    };
+    topicOptionsEl.appendChild(pill);
+  });
+}
+
+function openSettingsModal() {
+  if (customCategoryActive) return;
+  if (!gameId || !availableTopics.length) return;
+  draftEnabledTopics = enabledTopics.length ? enabledTopics.slice() : availableTopics.slice();
+  settingsModalEl.classList.add('open');
+  settingsModalEl.setAttribute('aria-hidden', 'false');
+  topicErrorEl.textContent = '';
+  renderTopicOptions();
+}
+
+async function saveTopicSelection() {
+  if (!gameId || topicsUpdateInFlight) return;
+  if (!draftEnabledTopics.length) {
+    topicErrorEl.textContent = 'Select at least one topic.';
+    return;
+  }
+
+  topicsUpdateInFlight = true;
+  settingsSaveEl.disabled = true;
+  topicErrorEl.textContent = '';
+
+  const r = await fetch(`/games/${gameId}/topics`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({enabled_topics: draftEnabledTopics}),
+  });
+  const data = await r.json();
+
+  topicsUpdateInFlight = false;
+  settingsSaveEl.disabled = false;
+  if (!r.ok) {
+    topicErrorEl.textContent = data.error || 'Unable to save topics.';
+    return;
+  }
+
+  syncTopicsFromState(data);
+  closeSettingsModal();
+}
+
+function setGameBarProgress(fraction) {
+  const safe = Math.max(0, Math.min(1, fraction));
+  gameBarFillEl.style.width = `${safe * 100}%`;
+}
+
+function setQuestionBarProgress(fraction) {
+  const safe = Math.max(0, Math.min(1, fraction));
+  questionBarFillEl.style.width = `${safe * 100}%`;
+}
+
+function loadVoices() {
+  if (!speechSupported) return;
+  speechVoices = window.speechSynthesis.getVoices();
+}
+
+function stopSpeech() {
+  if (!speechSupported) return;
+  window.speechSynthesis.cancel();
+}
+
+function cancelSpeechSequence() {
+  speechSequenceId += 1;
+  stopSpeech();
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function pickPreferredVoice() {
+  if (!speechSupported) return null;
+  if (!speechVoices.length) return null;
+  const english = speechVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+  const pool = english.length ? english : speechVoices;
+
+  const scored = pool
+    .map(v => {
+      const name = (v.name || '').toLowerCase();
+      let score = 0;
+      if (v.localService) score += 4; // local voices often sound drier than streamed voices
+      if ((v.lang || '').toLowerCase().startsWith('en-us')) score += 2;
+      if (name.includes('google us english') || name.includes('microsoft') || name.includes('samantha')) score += 2;
+      if (name.includes('neural') || name.includes('premium') || name.includes('enhanced')) score -= 2;
+      return {voice: v, score};
+    })
+    .sort((a, b) => b.score - a.score);
+
+  return scored.length ? scored[0].voice : null;
+}
+
+function speakerIconSvg(isMuted = false) {
+  if (isMuted) {
+    return '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm10.5 3a4.5 4.5 0 0 0-1.2-3.05l1.42-1.42A6.45 6.45 0 0 1 15.5 12c0 1.72-.67 3.28-1.78 4.45l-1.42-1.42A4.5 4.5 0 0 0 13.5 12zm6.21 8.79-16-16 1.41-1.41 16 16-1.41 1.41z"></path></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.06A4.49 4.49 0 0 0 16.5 12zm-2.5-9.5v2.06A8.49 8.49 0 0 1 20.5 12c0 3.54-2.16 6.56-5.5 7.82v2.06c4.45-1.39 7.5-5.53 7.5-9.88 0-4.35-3.05-8.49-7.5-9.88z"></path></svg>';
+}
+
+function setControlButtonContent(button, iconSvg, label) {
+  button.innerHTML = `<span class="btn-icon" aria-hidden="true">${iconSvg}</span>`;
+  if (label) {
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+}
+
+function clearWaitOverlayTimer() {
+  if (waitOverlayTimer) {
+    clearTimeout(waitOverlayTimer);
+    waitOverlayTimer = null;
+  }
+}
+
+function showWaitOverlay(message = 'Generating questions...', delayMs = 0) {
+  clearWaitOverlayTimer();
+  const reveal = () => {
+    waitTextEl.textContent = message;
+    waitOverlayEl.classList.add('open');
+    waitOverlayEl.setAttribute('aria-hidden', 'false');
+  };
+  if (delayMs > 0) {
+    waitOverlayTimer = setTimeout(reveal, delayMs);
+  } else {
+    reveal();
+  }
+}
+
+function hideWaitOverlay() {
+  clearWaitOverlayTimer();
+  waitOverlayEl.classList.remove('open');
+  waitOverlayEl.setAttribute('aria-hidden', 'true');
+}
+
+function speakText(text, options = {}) {
+  if (!speechSupported || !speechEnabled) return Promise.resolve(false);
+  if (!text || !text.trim()) return Promise.resolve(false);
+  if (options.interrupt !== false) {
+    stopSpeech();
+  }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  // Drier voice profile: lower volume and steadier cadence.
+  utterance.pitch = options.pitch ?? SPEECH_BASE_PITCH;
+  utterance.rate = options.rate ?? SPEECH_BASE_RATE;
+  utterance.volume = options.volume ?? SPEECH_BASE_VOLUME;
+  utterance.lang = 'en-US';
+  const voice = pickPreferredVoice();
+  if (voice) utterance.voice = voice;
+  return new Promise(resolve => {
+    utterance.onend = () => resolve(true);
+    utterance.onerror = () => resolve(false);
+    window.speechSynthesis.speak(utterance);
+  });
+}
+
+async function speakAnswerSequence(answerText) {
+  if (!speechSupported || !speechEnabled) return;
+  const mySeq = ++speechSequenceId;
+  await speakText('The answer is', {rate: 0.84, pitch: 0.86, volume: 0.76});
+  if (mySeq !== speechSequenceId || !speechEnabled) return;
+  await wait(1000);
+  if (mySeq !== speechSequenceId || !speechEnabled) return;
+  await speakText(answerText, {rate: 0.86, pitch: 0.88, volume: 0.76});
+}
+
+function updateSpeechToggle() {
+  if (!speechSupported) {
+    speechToggleEl.disabled = true;
+    setControlButtonContent(speechToggleEl, speakerIconSvg(true), 'No Speech');
+    return;
+  }
+  speechToggleEl.disabled = false;
+  setControlButtonContent(
+    speechToggleEl,
+    speakerIconSvg(!speechEnabled),
+    speechEnabled ? 'Sound On' : 'Sound Off',
+  );
+}
+
+function stopMainCountdown() {
+  if (mainTimerInterval) {
+    clearInterval(mainTimerInterval);
+    mainTimerInterval = null;
+  }
+}
+
+function stopQuestionCountdown() {
+  if (questionTimerInterval) {
+    clearInterval(questionTimerInterval);
+    questionTimerInterval = null;
+  }
+}
+
+function stopNextCountdown() {
+  if (nextTimerInterval) {
+    clearInterval(nextTimerInterval);
+    nextTimerInterval = null;
+  }
+}
+
+function resetLocalGameState() {
+  stopMainCountdown();
+  stopQuestionCountdown();
+  stopNextCountdown();
+
+  gameId = null;
+  mainRemainingSeconds = 0;
+  questionRemainingSeconds = 0;
+  nextRemainingSeconds = 0;
+  revealInFlight = false;
+  nextInFlight = false;
+  nextRetryDelaySeconds = NEXT_RETRY_INITIAL_SECONDS;
+  prefetchInFlight = false;
+  prefetchedForQuestionId = null;
+  lastSpokenQuestionId = null;
+  lastSpokenAnswerId = null;
+  availableTopics = [];
+  enabledTopics = [];
+  draftEnabledTopics = [];
+  topicsUpdateInFlight = false;
+  customCategoryActive = '';
+  sourceBackedModeActive = false;
+  launchErrorEl.textContent = '';
+  launchStatusEl.textContent = '';
+
+  revealBtn.disabled = false;
+  revealBtn.style.display = 'inline-block';
+  settingsSaveEl.disabled = false;
+  settingsBtnEl.disabled = false;
+  settingsBtnEl.title = 'Settings';
+  answerBoxEl.style.display = 'none';
+  answerBoxEl.textContent = '';
+  sourceBoxEl.style.display = 'none';
+  sourceBoxEl.textContent = '';
+  cancelSpeechSequence();
+  closeSettingsModal();
+  hideWaitOverlay();
+
+  setGameBarProgress(0);
+  setQuestionBarProgress(0);
+  enterLandingMode();
+}
+
+async function autoEndGame() {
+  if (!gameId) return;
+  const activeGameId = gameId;
+  const r = await fetch(`/games/${activeGameId}/end`, {method: 'POST'});
+  const data = await r.json();
+  renderState(data);
+  resetLocalGameState();
+}
+
+function startMainCountdown(secondsFromServer) {
+  stopMainCountdown();
+  mainRemainingSeconds = Math.max(0, Number(secondsFromServer || 0));
+  setGameBarProgress(mainRemainingSeconds / Math.max(1, gameDurationSeconds));
+  if (mainRemainingSeconds === 0) {
+    autoEndGame();
+    return;
+  }
+
+  mainTimerInterval = setInterval(() => {
+    mainRemainingSeconds = Math.max(0, mainRemainingSeconds - 1);
+    setGameBarProgress(mainRemainingSeconds / Math.max(1, gameDurationSeconds));
+    if (mainRemainingSeconds === 0) {
+      autoEndGame();
+    }
+  }, 1000);
+}
+
+async function triggerReveal() {
+  if (!gameId || revealInFlight) return;
+  if (revealBtn.disabled) return;
+  revealInFlight = true;
+
+  const r = await fetch(`/games/${gameId}/reveal`, {method: 'POST'});
+  const data = await r.json();
+  revealInFlight = false;
+
+  if (r.status === 410) {
+    renderState(data.result || data);
+    resetLocalGameState();
+    return;
+  }
+  if (!r.ok) {
+    renderState(data);
+    return;
+  }
+
+  stopQuestionCountdown();
+  questionRemainingSeconds = 0;
+  setQuestionBarProgress(0);
+
+  renderState(data);
+  answerBoxEl.textContent = `Answer: ${data.answer_text}`;
+  answerBoxEl.style.display = 'block';
+  renderSource(data.source_title, data.source_url, data.source_excerpt);
+  const currentQuestionId = String(data.question_id || '');
+  if (currentQuestionId && lastSpokenAnswerId !== currentQuestionId) {
+    speakAnswerSequence(data.answer_text);
+    lastSpokenAnswerId = currentQuestionId;
+  }
+
+  revealBtn.disabled = true;
+  revealBtn.style.display = 'none';
+  startNextQuestionCountdown(NEXT_QUESTION_DELAY_SECONDS);
+}
+
+function startQuestionCountdown(seconds = QUESTION_DURATION_SECONDS) {
+  stopQuestionCountdown();
+  stopNextCountdown();
+
+  nextRemainingSeconds = 0;
+  setQuestionBarProgress(1);
+
+  questionRemainingSeconds = Math.max(0, Number(seconds || 0));
+  setQuestionBarProgress(questionRemainingSeconds / Math.max(1, Number(seconds || 1)));
+  if (questionRemainingSeconds === 0) {
+    triggerReveal();
+    return;
+  }
+
+  questionTimerInterval = setInterval(() => {
+    questionRemainingSeconds = Math.max(0, questionRemainingSeconds - 1);
+    setQuestionBarProgress(questionRemainingSeconds / Math.max(1, Number(seconds || 1)));
+    if (questionRemainingSeconds === 0) {
+      triggerReveal();
+    }
+  }, 1000);
+}
+
+async function triggerPrefetchNextQuestion(currentQuestionId) {
+  if (!gameId || prefetchInFlight) return;
+  const questionId = String(currentQuestionId || '');
+  if (!questionId || prefetchedForQuestionId === questionId) return;
+  const activeGameId = gameId;
+  prefetchedForQuestionId = questionId;
+  prefetchInFlight = true;
+  try {
+    await fetch(`/games/${activeGameId}/prefetch-next`, {method: 'POST'});
+  } catch (err) {
+    if (prefetchedForQuestionId === questionId) {
+      prefetchedForQuestionId = null;
+    }
+  } finally {
+    prefetchInFlight = false;
+  }
+}
+
+async function triggerNextQuestion() {
+  if (!gameId || nextInFlight) return;
+  const activeGameId = gameId;
+  nextInFlight = true;
+  showWaitOverlay('Generating next question...', 280);
+  try {
+    const r = await fetch(`/games/${activeGameId}/next`, {method: 'POST'});
+    const data = await r.json();
+
+    if (r.status === 410) {
+      renderState(data.result || data);
+      resetLocalGameState();
+      return;
+    }
+    if (!r.ok) {
+      renderState(data);
+      const errorText = String(data.error || 'Unable to load next question.');
+      const uniquenessExhausted = errorText.includes('Unable to generate a unique question');
+      if (uniquenessExhausted) {
+        stopNextCountdown();
+        answerBoxEl.textContent = `${errorText} Please broaden the custom topic or start a new game.`;
+        answerBoxEl.style.display = 'block';
+        sourceBoxEl.style.display = 'none';
+        return;
+      }
+      answerBoxEl.textContent = `${errorText} Retrying...`;
+      answerBoxEl.style.display = 'block';
+      sourceBoxEl.style.display = 'none';
+      if (gameId === activeGameId) {
+        const retryDelay = nextRetryDelaySeconds;
+        nextRetryDelaySeconds = Math.min(NEXT_RETRY_MAX_SECONDS, nextRetryDelaySeconds * 2);
+        startNextQuestionCountdown(retryDelay);
+      }
+      return;
+    }
+
+    nextRetryDelaySeconds = NEXT_RETRY_INITIAL_SECONDS;
+    answerBoxEl.style.display = 'none';
+    answerBoxEl.textContent = '';
+    sourceBoxEl.style.display = 'none';
+    sourceBoxEl.textContent = '';
+    renderState(data);
+    renderGame(data);
+  } catch (err) {
+    answerBoxEl.textContent = 'Connection issue while loading next question. Retrying...';
+    answerBoxEl.style.display = 'block';
+    sourceBoxEl.style.display = 'none';
+    if (gameId === activeGameId) {
+      const retryDelay = nextRetryDelaySeconds;
+      nextRetryDelaySeconds = Math.min(NEXT_RETRY_MAX_SECONDS, nextRetryDelaySeconds * 2);
+      startNextQuestionCountdown(retryDelay);
+    }
+  } finally {
+    nextInFlight = false;
+    hideWaitOverlay();
+  }
+}
+
+function startNextQuestionCountdown(seconds = NEXT_QUESTION_DELAY_SECONDS) {
+  stopNextCountdown();
+  nextRemainingSeconds = Math.max(0, Number(seconds || 0));
+  setQuestionBarProgress(nextRemainingSeconds / Math.max(1, Number(seconds || 1)));
+  if (nextRemainingSeconds === 0) {
+    triggerNextQuestion();
+    return;
+  }
+
+  nextTimerInterval = setInterval(() => {
+    nextRemainingSeconds = Math.max(0, nextRemainingSeconds - 1);
+    setQuestionBarProgress(nextRemainingSeconds / Math.max(1, Number(seconds || 1)));
+    if (nextRemainingSeconds === 0) {
+      stopNextCountdown();
+      triggerNextQuestion();
+    }
+  }, 1000);
+}
+
+function renderState(data) {
+  syncTopicsFromState(data);
+}
+
+function renderGame(data) {
+  enterGameMode();
+  applyPlayerTheme(data.active_player);
+
+  document.getElementById('player').textContent = data.active_player === 'kid' ? 'Kids Question' : 'Parents Question';
+  const topicLabel = customCategoryActive || formatTopicLabel(data.current_question.topic);
+  document.getElementById('topic').textContent = topicLabel.toUpperCase();
+  document.getElementById('question').textContent = data.current_question.text;
+
+  if (typeof data.game_duration_sec === 'number') {
+    gameDurationSeconds = Math.max(1, Number(data.game_duration_sec));
+  }
+  if (typeof data.time_remaining_sec === 'number') {
+    startMainCountdown(data.time_remaining_sec);
+  }
+
+  if (data.current_question.answer_revealed && data.current_question.answer_text) {
+    stopQuestionCountdown();
+    questionRemainingSeconds = 0;
+    setQuestionBarProgress(0);
+
+    answerBoxEl.textContent = `Answer: ${data.current_question.answer_text}`;
+    answerBoxEl.style.display = 'block';
+    renderSource(
+      data.current_question.source_title,
+      data.current_question.source_url,
+      data.current_question.source_excerpt,
+    );
+    const questionId = String(data.current_question.id || '');
+    if (questionId && lastSpokenAnswerId !== questionId) {
+      speakAnswerSequence(data.current_question.answer_text);
+      lastSpokenAnswerId = questionId;
+    }
+
+    revealBtn.disabled = true;
+    revealBtn.style.display = 'none';
+    startNextQuestionCountdown(NEXT_QUESTION_DELAY_SECONDS);
+  } else {
+    startQuestionCountdown(QUESTION_DURATION_SECONDS);
+
+    answerBoxEl.style.display = 'none';
+    answerBoxEl.textContent = '';
+    sourceBoxEl.style.display = 'none';
+    sourceBoxEl.textContent = '';
+    const questionId = String(data.current_question.id || '');
+    triggerPrefetchNextQuestion(questionId);
+    if (questionId && lastSpokenQuestionId !== questionId) {
+      cancelSpeechSequence();
+      speakText(data.current_question.text);
+      lastSpokenQuestionId = questionId;
+      lastSpokenAnswerId = null;
+    }
+
+    revealBtn.disabled = false;
+    revealBtn.style.display = 'inline-block';
+  }
+}
+
+async function startGame(ageBand) {
+  const customCategory = (customCategoryInputEl.value || '').trim();
+  launchErrorEl.textContent = '';
+  launchStatusEl.textContent = '';
+  const payload = {
+    kid_age_band: ageBand,
+    source_backed_mode: Boolean(sourceBackedModeInputEl.checked),
+  };
+  if (customCategory) {
+    payload.custom_category = customCategory;
+  }
+  showWaitOverlay('Generating quiz questions...', 150);
+  try {
+    const r = await fetch('/games', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      renderState(data);
+      launchErrorEl.textContent = String(data.error || 'Unable to start game. Please try again.');
+      return;
+    }
+
+    gameId = data.id;
+    renderState(data);
+    renderGame(data);
+  } finally {
+    hideWaitOverlay();
+  }
+}
+
+document.getElementById('start-6-9').onclick = () => startGame('6-9');
+document.getElementById('start-10-13').onclick = () => startGame('10-13');
+document.getElementById('reveal').onclick = () => triggerReveal();
+settingsBtnEl.onclick = () => openSettingsModal();
+settingsCloseBackdropEl.onclick = () => closeSettingsModal();
+settingsCancelEl.onclick = () => closeSettingsModal();
+settingsSaveEl.onclick = () => saveTopicSelection();
+speechToggleEl.onclick = () => {
+  speechEnabled = !speechEnabled;
+  if (!speechEnabled) {
+    cancelSpeechSequence();
+  }
+  updateSpeechToggle();
+};
+
+document.getElementById('end').onclick = async () => {
+  if (!gameId) return;
+  const activeGameId = gameId;
+  const r = await fetch(`/games/${activeGameId}/end`, {method: 'POST'});
+  const data = await r.json();
+  renderState(data);
+  resetLocalGameState();
+};
+
+enterLandingMode();
+setGameBarProgress(0);
+setQuestionBarProgress(0);
+hideWaitOverlay();
+loadVoices();
+if (speechSupported) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+updateSpeechToggle();
+</script>
+</body>
+</html>
